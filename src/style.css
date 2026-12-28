@@ -59,3 +59,48 @@ linear-gradient(180deg,#334239,#111b16 80%);border:1px solid #c8d0d455;box-shado
 .login-card .brand-mark.brand-letter{width:190px;height:205px;font-size:210px;line-height:.9;transform:none;margin:0 auto 18px;}
 .brand-small .brand-letter-small{width:62px;height:62px;font-size:62px;}
 @media(max-width:520px){.login-card .brand-mark.brand-letter{width:164px;height:178px;font-size:180px;margin-bottom:14px;}}
+
+
+/* Telas funcionais dos módulos administrativos */
+.tile-button{width:100%;margin:0;text-align:left;color:#f1f3f4;font:inherit;letter-spacing:normal;display:block;cursor:pointer}
+.tile-button h2{margin:13px 0 8px;color:#f5f6f7}
+.tile-button p{margin:0;color:#b7c0c4}
+.tile-link{display:inline-block;margin-top:16px;color:#e2e7e9;font-size:12px;font-weight:800}
+.module-page{max-width:1240px}
+.back-button{width:auto;margin:0 0 26px;padding:10px 16px;background:#151a1d;color:#f1f3f4;border:1px solid #879197;border-radius:8px}
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.module-heading h1,.module-page h1{color:#151a1d;text-shadow:none}
+.primary-action{width:auto;margin:0;padding:12px 18px;background:linear-gradient(120deg,#f5f6f7,#aeb7bc);color:#111619;border:1px solid #596267;border-radius:8px}
+.secondary-action{width:auto;margin:0;padding:12px 18px;background:#202629;color:#f3f5f6;border:1px solid #899197}
+.record-form{margin:22px 0;padding:24px;background:#111719f2;border:1px solid #687278;border-radius:14px;box-shadow:0 14px 35px #0005}
+.record-form h2{margin:0 0 18px;color:#f5f6f7}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.record-form label{color:#e3e7e9}
+.record-form input,.record-form textarea,.record-form select{width:100%;padding:12px;background:#080b0d;border:1px solid #657078;border-radius:7px;color:#fff}
+.record-form textarea{resize:vertical}
+.record-form select option{background:#111719;color:#fff}
+.record-form .check-field{display:flex;align-items:center;gap:10px;margin:24px 0}
+.record-form .check-field input{width:auto}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.form-actions button{margin:0}
+.table-wrap{width:100%;overflow:auto;margin-top:24px;background:#111719ed;border:1px solid #677177;border-radius:12px;box-shadow:0 12px 30px #0004}
+.table-wrap table{width:100%;border-collapse:collapse;min-width:650px;color:#eef1f2}
+.table-wrap th,.table-wrap td{padding:14px 15px;text-align:left;border-bottom:1px solid #3b4449;font-size:13px}
+.table-wrap th{background:#252c30;color:#f4f6f7;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap tbody tr:hover{background:#ffffff0a}
+.actions{white-space:nowrap}
+.small-action{width:auto;margin:0 6px 0 0;padding:7px 10px;font-size:11px;background:#dce1e3;color:#111619;border:1px solid #fff}
+.danger-action{background:#3a2022;color:#ffdfe0;border-color:#a76b70}
+.empty-cell{text-align:center!important;color:#b8c0c4;padding:28px!important}
+.success-message{padding:12px 15px;background:#173c2a;color:#d8ffe6;border:1px solid #3b8b5c;border-radius:8px}
+.light-error{color:#8c2525;background:#fff0f0;padding:12px;border-radius:8px}
+.notice{color:#394146}
+@media(max-width:680px){
+ .form-grid{grid-template-columns:1fr}
+ .module-heading{align-items:flex-start}
+ .module-heading .primary-action{width:100%}
+ .module-page{padding:28px 14px}
+ .record-form{padding:17px}
+ .table-wrap th,.table-wrap td{padding:11px 10px}
+}

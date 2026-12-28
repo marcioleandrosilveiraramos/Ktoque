@@ -36,6 +36,13 @@ const modules = {
     {key:'end_time',label:'Horário de término',type:'time'},
     {key:'active',label:'Ativa',type:'checkbox',default:true}
   ], columns:['name','category_id','coach_name','training_days','start_time','active'] },
+  enrollments: { title:'Matrículas', table:'enrollments', fields:[
+    {key:'athlete_id',label:'Atleta',type:'select',source:'athletes',display:'full_name',required:true},
+    {key:'group_id',label:'Turma',type:'select',source:'training_groups',display:'name',required:true},
+    {key:'start_date',label:'Data de início',type:'date',required:true},
+    {key:'end_date',label:'Data de encerramento',type:'date'},
+    {key:'status',label:'Situação',type:'select',options:['ativa','pausada','encerrada'],required:true}
+  ], columns:['athlete_id','group_id','start_date','end_date','status'] },
   sessions: { title:'Treinos', table:'training_sessions', fields:[
     {key:'group_id',label:'Turma',type:'select',source:'training_groups',display:'name',required:true},
     {key:'session_date',label:'Data',type:'date',required:true},
@@ -136,7 +143,7 @@ function renderChangePassword(error='') {
 function renderDashboard() {
   const admin=profile.role==='admin';
   const items=admin
-    ? [['athletes','Atletas','Cadastro e dados dos atletas'],['categories','Categorias','Faixas etárias e categorias'],['groups','Turmas','Organização das turmas'],['sessions','Treinos','Agenda e conteúdo dos treinos'],['attendance','Frequência','Registro de presença'],['payments','Mensalidades','Controle de pagamentos'],['assessments','Avaliações','Registros de avaliação'],['users','Usuários','Perfis cadastrados']]
+    ? [['athletes','Atletas','Cadastro e dados dos atletas'],['categories','Categorias','Faixas etárias e categorias'],['groups','Turmas','Organização das turmas'],['enrollments','Matrículas','Vincular atletas às turmas'],['sessions','Treinos','Agenda e conteúdo dos treinos'],['attendance','Frequência','Registro de presença'],['payments','Mensalidades','Controle de pagamentos'],['assessments','Avaliações','Registros de avaliação'],['users','Usuários','Perfis cadastrados']]
     : [['my-attendance','Minha frequência','Consulte suas presenças'],['my-payments','Mensalidades','Consulte suas mensalidades'],['my-training','Treinos','Consulte seus treinos']];
   root.innerHTML=`<div class="app-shell"><header><div class="brand-small"><span class="brand-small-mark brand-letter-small">K</span><strong>KTOQUE</strong></div><div class="user-area"><span>${esc(profile.full_name || 'Usuário')}</span><button id="logout" class="outline">Sair</button></div></header><main class="dashboard"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Olá, ${esc((profile.full_name||'usuário').split(' ')[0])}!</h1><p class="muted">Bem-vindo ao painel da KTOQUE.</p><section class="tiles">${items.map(([id,title,desc])=>`<button type="button" class="tile tile-button" data-module="${id}"><span class="tile-icon">⚽</span><h2>${title}</h2><p>${desc}</p><span class="tile-link">Abrir módulo →</span></button>`).join('')}</section></main></div>`;
   document.querySelector('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();session=null;profile=null;cache={};renderLogin();});

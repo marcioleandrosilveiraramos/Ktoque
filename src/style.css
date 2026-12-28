@@ -48,3 +48,8 @@ linear-gradient(180deg,#334239,#111b16 80%);border:1px solid #c8d0d455;box-shado
 .brand-letter{font-family:Arial,sans-serif;font-size:112px;font-weight:950;line-height:1;letter-spacing:-.09em;color:#f2f4f5;text-shadow:0 5px 0 #737d83,0 9px 20px #000b,-1px -1px 0 #fff;}
 .brand-letter-small{font-family:Arial,sans-serif;font-size:39px;font-weight:950;line-height:1;color:#f1f3f4;text-shadow:0 2px 0 #737d83,0 4px 8px #0008;display:inline-grid;place-items:center;}
 @media(max-width:520px){.brand-letter{font-size:100px}}
+
+/* K principal ainda maior conforme solicitado */
+.brand-letter{font-size:158px;transform:scale(1.18);margin-bottom:22px;}
+.brand-letter-small{font-size:52px;}
+@media(max-width:520px){.brand-letter{font-size:140px;transform:scale(1.12);}}

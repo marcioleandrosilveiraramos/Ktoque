@@ -14,7 +14,7 @@ function normalizeUsername(value) {
 function renderLogin(error = '') {
   root.innerHTML = `
     <main class="login-wrap"><section class="login-card">
-      <span class="brand-mark brand-mark-letter" aria-label="K">K</span><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>KTOQUE</h1>
+      <img class="brand-mark brand-logo" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>KTOQUE</h1>
       <p class="muted">Entre para acessar o aplicativo da escolinha.</p>
       <form id="login-form">
         <label for="username">NOME DE USUÁRIO</label><input id="username" autocomplete="username" placeholder="Digite seu usuário" required>
@@ -55,7 +55,7 @@ async function loadProfile() {
   renderDashboard();
 }
 function renderChangePassword(error = '') {
-  root.innerHTML = `<main class="login-wrap"><section class="login-card"><span class="brand-mark brand-mark-letter" aria-label="K">K</span><p class="eyebrow">PRIMEIRO ACESSO</p><h1>Crie sua senha</h1><p class="muted">Por segurança, altere a senha temporária para continuar.</p><form id="change-form"><label>NOVA SENHA</label><input id="newpass" type="password" minlength="8" required placeholder="Mínimo de 8 caracteres"><label>CONFIRME A NOVA SENHA</label><input id="confirm" type="password" minlength="8" required><button type="submit">Salvar nova senha</button><p class="error">${error}</p></form></section></main>`;
+  root.innerHTML = `<main class="login-wrap"><section class="login-card"><img class="brand-mark brand-logo" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><p class="eyebrow">PRIMEIRO ACESSO</p><h1>Crie sua senha</h1><p class="muted">Por segurança, altere a senha temporária para continuar.</p><form id="change-form"><label>NOVA SENHA</label><input id="newpass" type="password" minlength="8" required placeholder="Mínimo de 8 caracteres"><label>CONFIRME A NOVA SENHA</label><input id="confirm" type="password" minlength="8" required><button type="submit">Salvar nova senha</button><p class="error">${error}</p></form></section></main>`;
   document.querySelector('#change-form').addEventListener('submit', async e => {
     e.preventDefault();
     const a = document.querySelector('#newpass').value, b = document.querySelector('#confirm').value;
@@ -69,7 +69,7 @@ function renderChangePassword(error = '') {
 }
 function renderDashboard() {
   const admin = profile.role === 'admin';
-  root.innerHTML = `<div class="app-shell"><header><div class="brand-small"><span class="brand-small-mark brand-small-letter" aria-label="K">K</span><strong>KTOQUE</strong></div><div class="user-area"><span>${profile.full_name || 'Usuário'}</span><button id="logout" class="outline">Sair</button></div></header><main class="dashboard"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Olá, ${(profile.full_name || 'usuário').split(' ')[0]}!</h1><p class="muted">Bem-vindo ao painel da KTOQUE.</p><section class="tiles">${(admin ? ['Atletas','Categorias','Turmas','Treinos','Frequência','Mensalidades','Avaliações','Usuários'] : ['Meus dados','Minha frequência','Mensalidades','Treinos']).map(x=>`<article class="tile"><span class="tile-icon">⚽</span><h2>${x}</h2><p>Área do aplicativo</p></article>`).join('')}</section><p class="notice">Os módulos serão liberados conforme a implantação de cada recurso.</p></main></div>`;
+  root.innerHTML = `<div class="app-shell"><header><div class="brand-small"><img class="brand-small-mark brand-logo-small" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><strong>KTOQUE</strong></div><div class="user-area"><span>${profile.full_name || 'Usuário'}</span><button id="logout" class="outline">Sair</button></div></header><main class="dashboard"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Olá, ${(profile.full_name || 'usuário').split(' ')[0]}!</h1><p class="muted">Bem-vindo ao painel da KTOQUE.</p><section class="tiles">${(admin ? ['Atletas','Categorias','Turmas','Treinos','Frequência','Mensalidades','Avaliações','Usuários'] : ['Meus dados','Minha frequência','Mensalidades','Treinos']).map(x=>`<article class="tile"><span class="tile-icon">⚽</span><h2>${x}</h2><p>Área do aplicativo</p></article>`).join('')}</section><p class="notice">Os módulos serão liberados conforme a implantação de cada recurso.</p></main></div>`;
   document.querySelector('#logout').addEventListener('click', async()=>{await supabase.auth.signOut();session=null;profile=null;renderLogin();});
 }
 renderLogin();

@@ -16,3 +16,29 @@ button{width:100%;padding:15px;margin-top:24px;border:1px solid #f1f1f1;border-r
 .dashboard{max-width:1160px;margin:0 auto;padding:clamp(38px,6vw,72px) 24px;min-height:calc(100vh - 76px)}.dashboard h1{font-size:clamp(30px,4vw,42px);margin:10px 0;text-shadow:0 3px 18px #000}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:38px}.tile{min-height:150px;padding:25px;background:linear-gradient(145deg,#22282bf2,#0b0e0ff2);border:1px solid #596267;border-radius:12px;box-shadow:0 16px 38px #0008;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,background .2s}.tile:hover{transform:translateY(-4px);border-color:#d3d8da;background:linear-gradient(145deg,#303639f5,#101415f5)}.tile-icon{font-size:27px;filter:grayscale(1)}.tile h2{font-size:18px;letter-spacing:.02em}.tile p{font-size:12px;color:#aeb5b8}.notice{margin-top:30px;color:#aeb5b8;font-size:12px}
 @media(max-width:520px){.login-card{padding:32px 24px}.user-area{gap:9px;font-size:11px}.outline{padding:8px 11px}.brand-small strong{font-size:16px}.dashboard{padding:36px 18px}.tiles{grid-template-columns:1fr 1fr;gap:11px}.tile{min-height:132px;padding:18px 14px}.tile h2{font-size:15px}}
 @media(max-width:360px){.tiles{grid-template-columns:1fr}.login-card h1{font-size:32px}}
+
+
+/* Tela inicial baseada no segundo modelo aprovado: estádio, gramado e acabamento preto/prata */
+.login-wrap{background:radial-gradient(ellipse at 50% 12%,#596168 0%,#202529 34%,#090b0d 78%);color:#f5f6f7}
+.login-wrap:before{opacity:.95;background:
+radial-gradient(ellipse at 8% 8%,#f5f7f8a8 0,transparent 12%),
+radial-gradient(ellipse at 92% 8%,#f5f7f8a8 0,transparent 12%),
+radial-gradient(ellipse at 50% 0%,#ffffff22 0,transparent 38%),
+linear-gradient(180deg,#10151900 0%,#090c0e88 54%,#080b0d 100%),
+repeating-linear-gradient(0deg,transparent 0 7px,#ffffff08 8px 9px)}
+.login-wrap:after{bottom:-12%;height:46%;width:130%;transform:translateX(-50%) perspective(420px) rotateX(58deg);background:
+repeating-linear-gradient(90deg,transparent 0 24.7%,#dce4df25 24.9% 25.1%,transparent 25.3% 50%),
+repeating-linear-gradient(0deg,transparent 0 24.7%,#dce4df25 24.9% 25.1%,transparent 25.3% 50%),
+linear-gradient(180deg,#334239,#111b16 80%);border:1px solid #c8d0d455;box-shadow:0 -25px 90px #cbd2d322}
+.login-card{position:relative;width:min(100%,460px);padding:34px 38px;background:linear-gradient(155deg,#11171bdc,#050708ed);border:1px solid #aeb7bc88;border-radius:22px;box-shadow:0 24px 90px #000e,0 0 38px #d9e0e01c;backdrop-filter:blur(9px)}
+.brand-logo{width:126px;height:136px;margin-bottom:14px;filter:drop-shadow(0 7px 16px #000)}
+.login-card h1{font-size:clamp(27px,5vw,36px);letter-spacing:.025em;line-height:1.15;margin:12px 0;color:#f4f5f6;text-shadow:0 2px 16px #000}
+.login-card .eyebrow{color:#c5cbd0;letter-spacing:.22em}
+.login-card .muted{color:#d0d5d8}
+.login-card label{color:#e1e5e7}
+.login-card input{background:#080b0d;border:1px solid #7d878d;color:#fff}
+.login-card input:focus{border-color:#e7ecef;box-shadow:0 0 0 3px #dce2e51c}
+.login-card form button{background:linear-gradient(120deg,#f5f6f7,#9da6ac);border:1px solid #fff;color:#101416;box-shadow:0 7px 22px #0008}
+.login-card .text-button{color:#e3e7e9}
+.login-card .footnote{color:#b0b8bd}
+@media(max-width:520px){.login-card{padding:30px 24px}.brand-logo{width:112px;height:122px}}

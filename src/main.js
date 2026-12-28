@@ -14,8 +14,8 @@ function normalizeUsername(value) {
 function renderLogin(error = '') {
   root.innerHTML = `
     <main class="login-wrap"><section class="login-card">
-      <img class="brand-mark brand-logo" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>KTOQUE</h1>
-      <p class="muted">Entre para acessar o aplicativo da escolinha.</p>
+      <img class="brand-mark brand-logo" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Bem-vindo ao KTOQUE</h1>
+      <p class="muted">Sua paixão pelo futebol começa aqui.</p>
       <form id="login-form">
         <label for="username">NOME DE USUÁRIO</label><input id="username" autocomplete="username" placeholder="Digite seu usuário" required>
         <label for="password">SENHA</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>

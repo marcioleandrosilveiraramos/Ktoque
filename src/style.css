@@ -53,3 +53,9 @@ linear-gradient(180deg,#334239,#111b16 80%);border:1px solid #c8d0d455;box-shado
 .brand-letter{font-size:158px;transform:scale(1.18);margin-bottom:22px;}
 .brand-letter-small{font-size:52px;}
 @media(max-width:520px){.brand-letter{font-size:140px;transform:scale(1.12);}}
+
+
+/* K em tamanho extra grande na tela inicial */
+.login-card .brand-mark.brand-letter{width:190px;height:205px;font-size:210px;line-height:.9;transform:none;margin:0 auto 18px;}
+.brand-small .brand-letter-small{width:62px;height:62px;font-size:62px;}
+@media(max-width:520px){.login-card .brand-mark.brand-letter{width:164px;height:178px;font-size:180px;margin-bottom:14px;}}

@@ -156,7 +156,7 @@ async function openModule(id) {
   try {
     const data=await loadRows(cfg.table); cache[cfg.table]=data;
     const refs=[...new Set(cfg.fields.filter(f=>f.source).map(f=>f.source))];
-    await Promise.all(refs.map(async t=>{cache[t]=await loadRows(t,t==='training_sessions'?'id,session_date,subject,group_id':'id,name,full_name');}));
+    await Promise.all(refs.map(async t=>{const cols={categories:'id,name',training_groups:'id,name',training_sessions:'id,session_date,subject,group_id',athletes:'id,full_name'};cache[t]=await loadRows(t,cols[t]||'id');}));
     renderModule(id);
   } catch(e) { renderModuleError(e); }
 }

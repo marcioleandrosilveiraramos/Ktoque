@@ -14,7 +14,7 @@ function normalizeUsername(value) {
 function renderLogin(error = '') {
   root.innerHTML = `
     <main class="login-wrap"><section class="login-card">
-      <img class="brand-mark brand-logo" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Bem-vindo ao KTOQUE</h1>
+      <div class="brand-mark brand-letter" role="img" aria-label="KTOQUE">K</div><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Bem-vindo ao KTOQUE</h1>
       <p class="muted">Sua paixão pelo futebol começa aqui.</p>
       <form id="login-form">
         <label for="username">NOME DE USUÁRIO</label><input id="username" autocomplete="username" placeholder="Digite seu usuário" required>
@@ -69,7 +69,7 @@ function renderChangePassword(error = '') {
 }
 function renderDashboard() {
   const admin = profile.role === 'admin';
-  root.innerHTML = `<div class="app-shell"><header><div class="brand-small"><img class="brand-small-mark brand-logo-small" src="/logo-ktoque.jpg" alt="Escudo KTOQUE"><strong>KTOQUE</strong></div><div class="user-area"><span>${profile.full_name || 'Usuário'}</span><button id="logout" class="outline">Sair</button></div></header><main class="dashboard"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Olá, ${(profile.full_name || 'usuário').split(' ')[0]}!</h1><p class="muted">Bem-vindo ao painel da KTOQUE.</p><section class="tiles">${(admin ? ['Atletas','Categorias','Turmas','Treinos','Frequência','Mensalidades','Avaliações','Usuários'] : ['Meus dados','Minha frequência','Mensalidades','Treinos']).map(x=>`<article class="tile"><span class="tile-icon">⚽</span><h2>${x}</h2><p>Área do aplicativo</p></article>`).join('')}</section><p class="notice">Os módulos serão liberados conforme a implantação de cada recurso.</p></main></div>`;
+  root.innerHTML = `<div class="app-shell"><header><div class="brand-small"><span class="brand-small-mark brand-letter-small" role="img" aria-label="KTOQUE">K</span><strong>KTOQUE</strong></div><div class="user-area"><span>${profile.full_name || 'Usuário'}</span><button id="logout" class="outline">Sair</button></div></header><main class="dashboard"><p class="eyebrow">ESCOLINHA DE FUTEBOL</p><h1>Olá, ${(profile.full_name || 'usuário').split(' ')[0]}!</h1><p class="muted">Bem-vindo ao painel da KTOQUE.</p><section class="tiles">${(admin ? ['Atletas','Categorias','Turmas','Treinos','Frequência','Mensalidades','Avaliações','Usuários'] : ['Meus dados','Minha frequência','Mensalidades','Treinos']).map(x=>`<article class="tile"><span class="tile-icon">⚽</span><h2>${x}</h2><p>Área do aplicativo</p></article>`).join('')}</section><p class="notice">Os módulos serão liberados conforme a implantação de cada recurso.</p></main></div>`;
   document.querySelector('#logout').addEventListener('click', async()=>{await supabase.auth.signOut();session=null;profile=null;renderLogin();});
 }
 renderLogin();
